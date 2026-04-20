@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label, input { display: block; margin-bottom: 0.5rem; }
+    ul { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Search Page</h1>
+  <label for="query">Search term</label>
+  <input id="query" type="text" />
+  <button id="search-button" type="button">Search</button>
+  <div id="search-results"></div>
+
+  <script>
+    document.getElementById('search-button').addEventListener('click', function () {
+      var query = document.getElementById('query').value.trim();
+      fetch('/api/search?q=' + encodeURIComponent(query))
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          var container = document.getElementById('search-results');
+          if (!data.results || data.results.length === 0) {
+            container.innerHTML = '<p>No results found</p>';
+          } else {
+            container.innerHTML = '<ul>' + data.results.map(function (item) {
+              return '<li>' + item + '</li>';
+            }).join('') + '</ul>';
+          }
+        })
+        .catch(function (error) {
+          var container = document.getElementById('search-results');
+          container.innerHTML = '<p>Error: ' + error.message + '</p>';
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label, input { display: block; margin-bottom: 0.5rem; }
+    .result { margin-top: 1rem; color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Login Page</h1>
+  <form id="login-form">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" />
+    <button id="login-button" type="submit">Sign In</button>
+  </form>
+  <div id="message" class="result"></div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var payload = {
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value.trim()
+      };
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (data) {
+        var message = document.getElementById('message');
+        message.textContent = data.message;
+        message.className = data.status === 'success' ? 'result' : 'result error';
+      });
+    });
+  </script>
+</body>
+</html>

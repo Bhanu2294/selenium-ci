@@ -1,0 +1,3 @@
+com\example\backend\selenium\SearchPage.class
+com\example\backend\selenium\LoginPage.class
+com\example\backend\selenium\SeleniumIntegrationTest.class
